@@ -409,7 +409,7 @@ class ModGenerator:
         if damage > 0 and card_type == "Attack":
             on_play_lines.append(
                 "        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)\n"
-                "            .FromCard(this)\n"
+                "            .FromCard(this, cardPlay)\n"
                 "            .Targeting(cardPlay.Target)\n"
                 "            .Execute(choiceContext);"
             )
@@ -430,11 +430,11 @@ class ModGenerator:
         if damage > 0 or block > 0:
             upgrade_lines = []
             if damage > 0:
-                upgrade_lines.append(f"        DynamicVars.Damage.Upgrade({max(damage // 3, 1)}M);")
+                upgrade_lines.append(f"        DynamicVars.Damage.UpgradeValueBy({max(damage // 3, 1)}M);")
             if block > 0:
-                upgrade_lines.append(f"        DynamicVars.Block.Upgrade({max(block // 3, 1)}M);")
+                upgrade_lines.append(f"        DynamicVars.Block.UpgradeValueBy({max(block // 3, 1)}M);")
             upgrade_block = f"""
-    public override void OnUpgrade()
+    protected override void OnUpgrade()
     {{
 {chr(10).join(upgrade_lines)}
     }}
@@ -1729,12 +1729,12 @@ class ModGenerator:
             energy_cost=1,
             pool="ColorlessCardPool",
             keywords_block="",
-            dynamic_vars=f"                new DamageVar(6M),\n                new MagicNumberVar(2M)",
-            on_play_body=f"        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)\n            .FromCard(this, cardPlay)\n            .Execute(choiceContext);\n\n        // Apply {keyword_name} stacks\n        await PowerCmd.Apply<{mod_namespace}.Powers.{power_name}>(Owner.Creature, (int)DynamicVars.MagicNumber.BaseValue, Owner.Creature, this);",
+            dynamic_vars=f"                new DamageVar(6M, ValueProp.Move),\n                new MagicNumberVar(2M)",
+            on_play_body=f"        await DamageCmd.Attack(DynamicVars.Damage.BaseValue)\n            .FromCard(this, cardPlay)\n            .Execute(choiceContext);\n\n        // Apply {keyword_name} stacks\n        await PowerCmd.Apply<{mod_namespace}.Powers.{power_name}>(new ThrowingPlayerChoiceContext(), Owner.Creature, (int)DynamicVars.MagicNumber.BaseValue, Owner.Creature, this);",
             upgrade_block=f"""
-    public override void OnUpgrade()
+    protected override void OnUpgrade()
     {{
-        DynamicVars.Damage.Upgrade(3M);
+        DynamicVars.Damage.UpgradeValueBy(3M);
     }}
 """,
         )

@@ -311,6 +311,7 @@ def install_ilspycmd() -> dict:
         r = subprocess.run(
             ["dotnet", "tool", "install", "-g", "ilspycmd"],
             capture_output=True, text=True, timeout=120,
+            encoding="utf-8", errors="replace",
         )
         if r.returncode == 0 or "already installed" in r.stderr.lower():
             return {"success": True, "output": r.stdout + r.stderr}
@@ -352,6 +353,7 @@ def run_decompile(game_dir: str, decompiled_dir: str | None = None) -> dict:
         r = subprocess.run(
             [exe, "-p", "-o", str(out_dir), str(dll_path)],
             capture_output=True, text=True, timeout=300,
+            encoding="utf-8", errors="replace",
         )
         if r.returncode == 0:
             cs_count = len(list(out_dir.rglob("*.cs")))
@@ -627,6 +629,8 @@ def _ensure_builtin_mods(game_dir: str) -> None:
                 cwd=str(source_dir),
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 env=env,
                 timeout=120,
             )
@@ -746,12 +750,14 @@ def build_roslyn_index(decompiled_dir: str) -> dict:
         if nuget_config.exists():
             restore_cmd += ["--configfile", str(nuget_config)]
         try:
-            r = subprocess.run(restore_cmd, cwd=str(analyzer_dir), capture_output=True, text=True, timeout=120)
+            r = subprocess.run(restore_cmd, cwd=str(analyzer_dir), capture_output=True, text=True, timeout=120,
+                             encoding="utf-8", errors="replace")
             if r.returncode != 0:
                 return {"success": False, "error": f"restore failed: {r.stderr[:200]}"}
             r = subprocess.run(
                 ["dotnet", "build", "-c", "Release", "--no-restore"],
                 cwd=str(analyzer_dir), capture_output=True, text=True, timeout=120,
+                encoding="utf-8", errors="replace",
             )
             if r.returncode != 0:
                 return {"success": False, "error": f"build failed: {r.stderr[:200]}"}
@@ -763,6 +769,7 @@ def build_roslyn_index(decompiled_dir: str) -> dict:
         r = subprocess.run(
             ["dotnet", str(dll_path), decompiled_dir, str(index_path)],
             capture_output=True, text=True, timeout=300,
+            encoding="utf-8", errors="replace",
         )
         if r.returncode == 0 and index_path.exists():
             size_mb = index_path.stat().st_size / (1024 * 1024)

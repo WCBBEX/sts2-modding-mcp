@@ -78,7 +78,7 @@ public static class ModEntry
             }
 
             _harmony = new Harmony("com.elliotttate.mcptest");
-            _harmony.PatchAll();
+            ResilientPatcher.ApplyAll(_harmony, WriteLog);
             WriteLog("Harmony patches applied.");
 
             // Prevent Godot from throttling when window loses focus.
