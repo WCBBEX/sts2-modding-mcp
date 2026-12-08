@@ -723,10 +723,10 @@ def _ask(prompt: str, default: bool = True) -> bool:
 
 def _check_python_version() -> None:
     """Warn early if Python version is too old."""
-    if sys.version_info < (3, 11):
+    if sys.version_info < (3, 12):
         print(
             f"  WARNING: Python {sys.version_info.major}.{sys.version_info.minor} detected, "
-            "but 3.11+ is required. Some features may not work.",
+            "but 3.12+ is required. Some features may not work.",
             file=sys.stderr,
         )
 

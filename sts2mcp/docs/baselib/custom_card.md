@@ -31,8 +31,17 @@ public sealed class MyCard(int cost, CardType type, CardRarity rarity, TargetTyp
 ```
 
 ## Pool Registration
+
+> **Note:** the `Pool` attribute lives in `BaseLib.Utils` (BaseLib 3.4.7), so that namespace has
+> to be imported as well:
+> ```csharp
+> using BaseLib.Abstracts;
+> using BaseLib.Utils;
+> ```
+
 ```csharp
 using BaseLib.Abstracts;
+using BaseLib.Utils;
 
 // Use CustomCardPoolModel for custom frame support
 [Pool(typeof(MyCardPool))]

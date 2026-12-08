@@ -21,7 +21,7 @@ You don't need to be a programmer to use it. The AI handles the code — you des
 | Requirement | Why | How to Get It |
 |-------------|-----|---------------|
 | **Slay the Spire 2** | The game itself | [Steam](https://store.steampowered.com/app/2868840/Slay_the_Spire_2/) |
-| **Python 3.11+** | Runs the MCP server | [python.org/downloads](https://www.python.org/downloads/) — check "Add to PATH" during install |
+| **Python 3.12+** | Runs the MCP server | [python.org/downloads](https://www.python.org/downloads/) — check "Add to PATH" during install |
 | **.NET 9.0 SDK** | Builds C# mods | [dotnet.microsoft.com/download](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) |
 | **An MCP-compatible AI client** | Talks to the MCP | See [Step 3](#step-3-connect-an-ai-client) for options |
 
@@ -191,7 +191,7 @@ Ask: *"Show me the scene tree"* or *"Find all nodes related to the player's hand
 
 ### "Python not found" / "pip not found"
 
-Make sure Python 3.11+ is installed and on your PATH. On Windows, re-run the Python installer and check **"Add Python to PATH"**.
+Make sure Python 3.12+ is installed and on your PATH. On Windows, re-run the Python installer and check **"Add Python to PATH"**.
 
 ### "dotnet not found"
 

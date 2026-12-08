@@ -21,7 +21,7 @@ Check: `<game_dir>/data_sts2_windows_x86_64/sts2.dll` should exist.
 Install .NET SDK 9.0 from https://dotnet.microsoft.com/download
 
 ### Server won't start or connect
-1. Check Python version: `python --version` (needs 3.11+)
+1. Check Python version: `python --version` (needs 3.12+)
 2. Check dependencies are installed: `pip install .` (from the project root)
 3. Test directly: `python run.py` — should start without errors
 4. Check your `.mcp.json` or `settings.json` path is correct (use forward slashes)

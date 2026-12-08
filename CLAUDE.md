@@ -6,7 +6,7 @@ An MCP server for Slay the Spire 2 modding. It decompiles the game's C# assembli
 
 ## Quick reference
 
-- **Language:** Python 3.11+ (server), C# .NET 9.0 (generated mods, bridge mod)
+- **Language:** Python 3.12+ (server), C# .NET 9.0 (generated mods, bridge mod)
 - **Entry point:** `run.py` → `sts2mcp/server.py:main()`
 - **Tests:** `pytest tests/` — bridge tests auto-skip when game isn't running
 - **Game engine:** Godot 4.5.1 C# with .NET 9.0, Harmony 2.4.2 for runtime patching

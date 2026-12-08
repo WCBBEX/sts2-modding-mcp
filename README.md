@@ -14,7 +14,7 @@ A [Model Context Protocol](https://modelcontextprotocol.io/) server for **Slay t
 
 ## Prerequisites
 
-- **[Python 3.11+](https://www.python.org/downloads/)** — check with `python --version`
+- **[Python 3.12+](https://www.python.org/downloads/)** — check with `python --version`
 - **[.NET SDK 9.0](https://dotnet.microsoft.com/download/dotnet/9.0)** — for building mods, the Roslyn code analyzer, and decompilation
 - **[.NET 8.0 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0)** — required by `ilspycmd` (see note below)
 - **[ilspycmd](https://www.nuget.org/packages/ilspycmd/)** — `dotnet tool install -g ilspycmd` (for C# decompilation)
